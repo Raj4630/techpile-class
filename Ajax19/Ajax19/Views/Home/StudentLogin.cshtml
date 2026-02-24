@@ -1,0 +1,71 @@
+﻿
+@{
+    ViewBag.Title = "StudentLogin";
+}
+
+
+@{
+    ViewBag.Title = "Registration";
+}
+
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-5 col-md-5 col-sm-5 mx-auto shadow-lg border border-1 rounded">
+            <h1 style="color:green; text-align:center"> Student Login</h1>
+            <form class="mx-auto" id-="form1">
+
+                <label>Email</label>
+                <input type="text" id="email" class="form-control mb-3" />
+
+
+                <label> Password</label>
+                <input type="number"  id="password" class="form-control mb-3" />
+
+
+
+
+                <button type="button" id="btn" class="btn btn bg-primary form-control">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/jquery-3.7.0.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#btn").click(function () {
+            //alert("button clicked");
+            var email = $("#email").val();
+            var password = $("#password").val();
+            if (email != null && email != "" && password != null && password != "") {
+                $.ajax({
+                    url: '/Home/StudentLogin',
+                    type: 'Post',
+                    data: { 'email': email, 'password': password },
+                    success: function (res) {
+                        if (res == 1) {
+                            alert('Login Successfully')
+                          
+                            location.href = '/Students/Dashboard';
+                            document.getElementById("form1").reset();
+                        }
+                        else
+                            alert(res)
+                         
+                    },
+                    error: function () {
+                        alert('server error');
+                    }
+
+                });
+            }
+            else {
+                alert('please fill all filds');
+            }
+           
+        })
+
+    });
+</script>
