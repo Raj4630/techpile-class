@@ -1,2 +1,0 @@
-E:\C #\project\Ajax19\Ajax19\obj\Release\Ajax19.csproj.AssemblyReference.cache
-E:\C #\project\Ajax19\Ajax19\obj\Release\Ajax19.csproj.CoreCompileInputs.cache
